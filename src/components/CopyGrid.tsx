@@ -16,8 +16,8 @@ interface CopyGridProps {
 export default function CopyGrid({ copies, loading, onEdit, onDelete, onView, hasFilters, onClearFilters, onCreateFirst }: CopyGridProps) {
   if (loading) {
     return (
-      <div className="p-4 md:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-        {[1, 2, 3].map(i => (
+      <div className="p-4 md:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4 md:gap-6">
+        {[1, 2, 3, 4, 5].map(i => (
           <div key={i} className="bg-surface border border-border rounded-xl h-96 animate-pulse flex flex-col">
             <div className="w-full h-48 bg-surface-elevated border-b border-border"></div>
             <div className="p-5 flex flex-col gap-4">
@@ -66,7 +66,7 @@ export default function CopyGrid({ copies, loading, onEdit, onDelete, onView, ha
   }
 
   return (
-    <div className="p-4 md:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+    <div className="p-4 md:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4 md:gap-6">
       {copies.map(copy => (
         <CopyCard 
           key={copy.id} 

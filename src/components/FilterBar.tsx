@@ -48,57 +48,59 @@ export default function FilterBar({ filters, setFilters }: FilterBarProps) {
 
   return (
     <div className="border-b border-border bg-surface">
-      {/* Mobile Toggle Button */}
-      <div className="md:hidden px-4 py-3 flex items-center justify-between border-b border-border/50">
-        <button 
-          onClick={() => setIsOpen(!isOpen)}
-          className="flex items-center gap-2 text-sm font-medium text-text-primary hover:text-primary transition-colors"
-        >
-          <Filter size={16} />
-          Filters
-          {activeFiltersCount > 0 && (
-            <span className="bg-primary text-white text-[10px] px-1.5 py-0.5 rounded-full ml-1">
-              {activeFiltersCount}
-            </span>
-          )}
-        </button>
-        <button onClick={() => setIsOpen(!isOpen)} className="text-text-muted">
-          {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
-        </button>
-      </div>
+      <div className="w-full max-w-[1600px] mx-auto">
+        {/* Mobile Toggle Button */}
+        <div className="md:hidden px-4 py-3 flex items-center justify-between border-b border-border/50">
+          <button 
+            onClick={() => setIsOpen(!isOpen)}
+            className="flex items-center gap-2 text-sm font-medium text-text-primary hover:text-primary transition-colors"
+          >
+            <Filter size={16} />
+            Filters
+            {activeFiltersCount > 0 && (
+              <span className="bg-primary text-white text-[10px] px-1.5 py-0.5 rounded-full ml-1">
+                {activeFiltersCount}
+              </span>
+            )}
+          </button>
+          <button onClick={() => setIsOpen(!isOpen)} className="text-text-muted">
+            {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+          </button>
+        </div>
 
-      {/* Filter Content */}
-      <div className={`px-4 md:px-6 py-4 flex-col gap-4 ${isOpen ? 'flex' : 'hidden md:flex'}`}>
-        <FilterGroup 
-          label="Type" 
-          options={TYPES} 
-          value={filters.type} 
-          onChange={(v) => setFilters({ ...filters, type: v })} 
-        />
-        <FilterGroup 
-          label="Platform" 
-          options={PLATFORMS} 
-          value={filters.platform} 
-          onChange={(v) => setFilters({ ...filters, platform: v })} 
-        />
-        <FilterGroup 
-          label="Status" 
-          options={STATUSES} 
-          value={filters.status} 
-          onChange={(v) => setFilters({ ...filters, status: v })} 
-        />
-        <FilterGroup 
-          label="Has content" 
-          options={CONTENT_FILTERS} 
-          value={filters.hasContent} 
-          onChange={(v) => setFilters({ ...filters, hasContent: v })} 
-        />
-        <FilterGroup 
-          label="Sort by" 
-          options={SORT_OPTIONS} 
-          value={filters.sortBy} 
-          onChange={(v) => setFilters({ ...filters, sortBy: v })} 
-        />
+        {/* Filter Content */}
+        <div className={`px-4 md:px-6 py-4 flex-col gap-4 ${isOpen ? 'flex' : 'hidden md:flex'}`}>
+          <FilterGroup 
+            label="Type" 
+            options={TYPES} 
+            value={filters.type} 
+            onChange={(v) => setFilters({ ...filters, type: v })} 
+          />
+          <FilterGroup 
+            label="Platform" 
+            options={PLATFORMS} 
+            value={filters.platform} 
+            onChange={(v) => setFilters({ ...filters, platform: v })} 
+          />
+          <FilterGroup 
+            label="Status" 
+            options={STATUSES} 
+            value={filters.status} 
+            onChange={(v) => setFilters({ ...filters, status: v })} 
+          />
+          <FilterGroup 
+            label="Has content" 
+            options={CONTENT_FILTERS} 
+            value={filters.hasContent} 
+            onChange={(v) => setFilters({ ...filters, hasContent: v })} 
+          />
+          <FilterGroup 
+            label="Sort by" 
+            options={SORT_OPTIONS} 
+            value={filters.sortBy} 
+            onChange={(v) => setFilters({ ...filters, sortBy: v })} 
+          />
+        </div>
       </div>
     </div>
   );

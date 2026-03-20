@@ -88,7 +88,7 @@ export default function App() {
       <FilterBar filters={filters} setFilters={setFilters} />
       <StatsBar copies={copies} />
       
-      <main className="flex-1 flex flex-col">
+      <main className="flex-1 flex flex-col w-full max-w-[1600px] mx-auto">
         <CopyGrid 
           copies={filteredCopies} 
           loading={copiesLoading} 
