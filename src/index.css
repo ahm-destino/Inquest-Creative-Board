@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0F1410;
+  --color-surface: #1A2421;
+  --color-surface-elevated: #243028;
+  --color-border: #2E3C38;
+  --color-primary: #7FFF00;
+  --color-text-primary: #F0FFF4;
+  --color-text-secondary: #A8BDB5;
+  --color-text-muted: #637A72;
+  --color-gold: #D4AF37;
+  --color-flyer-bg: #1A2D3A;
+  --color-script-bg: #261A2E;
+
+  --font-syne: "Syne", sans-serif;
+  --font-jakarta: "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-text-primary font-jakarta antialiased;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
